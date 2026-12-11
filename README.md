@@ -2,13 +2,13 @@
 
 **Senior Software Engineer · Product Engineering · AI Systems**
 
-I build products and the systems behind them, especially the parts that become
-important after the AI demo works: reliability, evaluation, observability,
-performance, recovery, and product UX.
+I build products end to end, from figuring out what users need to shipping
+and running the software they rely on. I work across frontend, backend, data,
+and infrastructure, and I stick around when things break.
 
-I work across product, frontend, backend, data, and infrastructure. I like
-owning the full problem: understanding what users need, making the technical
-trade-offs, shipping, and staying around when something breaks.
+I ship AI agents that use tools and ground their answers in real data. I build
+workflow engines, replay the weird runs, and make models earn their spot in
+production.
 
 Lately, much of my work has focused on **production AI systems**, **data-heavy
 B2B software**, and **developer tooling**. My current side project, WEE, is an
