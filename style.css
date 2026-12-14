@@ -1,0 +1,171 @@
+:root {
+  --paper: #f6f6f3;
+  --ink: #191b19;
+  --muted: #515450;
+  --panel: #fff;
+  --wash: #eaece7;
+  --line: #cccec9;
+  --lime: #d7ff29;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #161715;
+    --ink: #fafaf8;
+    --muted: #c5c7c1;
+    --panel: #20211f;
+    --wash: #292b27;
+    --line: #474944;
+  }
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+::selection { background: var(--lime); color: #151515 }
+body {
+  margin: auto;
+  width: min(90%, 1200px);
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+a, button, summary { cursor: pointer; color: inherit; text-decoration: none }
+a:hover, summary:hover { text-decoration: underline; text-underline-offset: 4px }
+:focus-visible { outline: 3px solid #678818; outline-offset: 3px }
+header, nav, footer, .actions, .social, .skills li { display: flex; align-items: center; gap: 1.6rem }
+header, footer { padding: 20px 0; font-size: 15px; font-weight: 500 }
+header { justify-content: space-between; border-bottom: 1px solid var(--line) }
+.brand { font-size: 24px; font-weight: bold; letter-spacing: -.04em }
+.cta {
+  display: inline-block;
+  padding: .8em 1.3em;
+  background: var(--lime);
+  color: #131413;
+  border-radius: 4px;
+  font-weight: 500;
+}
+.cta:hover { background: var(--ink); color: var(--paper); text-decoration: none }
+.intro, article { display: grid; grid-template-columns: 1.14fr 1fr; gap: 5%; align-items: center }
+.intro { margin: clamp(52px, 7vw, 100px) 0 }
+h1, h2, h3 { font-weight: 500; margin: 0; line-height: 1.02; letter-spacing: -.04em }
+h1 { font-size: min(6.55vw, 88px); font-weight: 400 }
+h2 { font-size: clamp(38px, 4.6vw, 64px); margin-bottom: 36px }
+h3 { font-size: clamp(30px, 3vw, 42px) }
+p { color: var(--muted); max-width: 72ch }
+b { color: var(--ink) }
+.intro > div p { font-size: clamp(18px, 1.6vw, 22px); line-height: 1.4; max-width: 40ch; margin: 1.5em 0 }
+svg { width: 1em; vertical-align: middle; fill: none; stroke: currentColor; stroke-width: 1.4 }
+.actions svg { margin-left: 6px }
+aside {
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  border: 1px solid var(--muted);
+  border-radius: 9px;
+  overflow: hidden;
+  background: var(--panel);
+  font-size: clamp(14px, 1.12vw, 16px);
+  line-height: 1.35;
+}
+.portrait {
+  position: relative;
+  grid-row: span 3;
+  min-height: 0;
+  background: var(--wash);
+}
+.portrait img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.verified { vertical-align: -.08em }
+@media (prefers-color-scheme: dark) {
+  .verified { filter: brightness(2.1) }
+}
+.identity, aside p, .social { padding: 1.15em 1.3em; margin: 0 }
+.identity strong { display: block; font-size: 1.55em; margin-bottom: .3em }
+.identity span, small, sub { color: var(--muted) }
+aside p, .social, footer, section + section { border-top: 1px solid var(--line) }
+.social { font-weight: 500; gap: 1.2em }
+.skills {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 0;
+  margin: 0;
+  background: var(--wash);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.skills li { padding: 1.2em 1em; gap: .75em; font-size: clamp(17px, 1.5vw, 22px) }
+.skills li + li { border-left: 1px solid var(--line) }
+.skills svg { width: 1.55em; flex: none; stroke-width: 1.1 }
+small { display: block; font-size: .875rem; margin-top: 4px }
+section { padding: clamp(50px, 6vw, 90px) 0 }
+.window { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--panel) }
+.bar { position: relative; text-align: center; font: 13px monospace; padding: 14px; color: var(--muted); background: var(--wash) }
+.bar i { position: absolute; left: 18px; top: 16px; width: 12px; height: 12px; border-radius: 50%; background: tomato; box-shadow: 20px 0 #ffbc28, 40px 0 #29be46 }
+.window nav { gap: 0; background: var(--paper); border-bottom: 1px solid var(--line) }
+button { font: inherit; font-size: 15px; background: transparent; border: 0; border-right: 1px solid var(--line); padding: 15px 24px }
+button:hover { background: var(--wash) }
+button:focus-visible { outline-offset: -4px }
+button[aria-pressed=true] { background: var(--panel); box-shadow: inset 0 4px var(--lime) }
+article { padding: 4%; border-bottom: 1px solid var(--line) }
+article:last-child { border: none }
+.preview { display: block; margin-top: 28px }
+.preview img { display: block; width: 100%; height: auto; border-radius: 6px }
+section > p:first-of-type { font-size: 1.16em }
+table { width: 100%; border-collapse: collapse; margin: 32px 0 }
+td { padding: 20px 16px; border-block: 1px solid var(--line); vertical-align: top }
+sub { font-size: .9rem; vertical-align: baseline }
+#experience h3 {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  font-size: clamp(24px, 2.2vw, 32px);
+  letter-spacing: -.025em;
+  line-height: 1.15;
+}
+#experience h3 + p { margin-top: 10px }
+#experience p:last-child { margin-top: 36px }
+#about td { width: 50% }
+picture img { width: 100%; display: block }
+summary { padding: 16px 0 }
+#about ul { margin: 0; padding-left: 1em }
+#about li { padding: .35em 0 }
+footer { padding: 36px 0 }
+footer a:last-child { margin-left: auto }
+@media (max-width: 1000px) {
+  .skills { grid-template-columns: 1fr 1fr }
+  .skills li:nth-child(3) { border-left: none }
+  .skills li:nth-child(n+3) { border-top: 1px solid var(--line) }
+  aside { grid-template-columns: 36% 1fr }
+  .portrait { grid-row: auto; aspect-ratio: .666; align-self: stretch }
+  aside p, .social { grid-column: span 2 }
+  .identity { align-self: center }
+  .intro { grid-template-columns: 1fr 1fr }
+  h1 { font-size: 6vw }
+}
+@media (max-width: 760px) {
+  body { font-size: 16px }
+  header { flex-wrap: wrap; gap: 18px }
+  header nav { order: 3; width: 100%; justify-content: space-between; gap: 0 }
+  .intro, article { grid-template-columns: 1fr; gap: 32px }
+  h1 { font-size: 12.2vw }
+  .actions, footer { gap: 14px; font-size: 14px; flex-wrap: wrap }
+  .skills li { align-items: start; flex-direction: column; padding: 14px; gap: 6px }
+  .window nav { display: grid; grid-template-columns: 1fr 1fr }
+  button { padding: 14px 4px; border-bottom: 1px solid var(--line) }
+  article { padding: 24px 5%; gap: 4px }
+  tr, td { display: block }
+  #about td { width: 100% }
+  td { border-bottom: none; padding: 14px 6px; overflow-wrap: anywhere }
+  #stack td + td, #about td + td { border: none; padding-top: 0 }
+}
+@media (max-width: 900px) {
+  .actions { font-size: 14px; gap: 14px }
+  .cta { padding: 12px 14px; white-space: nowrap }
+}
+@media (max-width: 360px) {
+  .brand { font-size: 20px }
+  header { gap: 12px }
+  header .cta { font-size: 14px }
+}

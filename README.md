@@ -1,264 +1,158 @@
-# Hi, I'm Mateus.
-
-**Senior Software Engineer · Product Engineering · AI Systems**
-
-I build products end to end, from figuring out what users need to shipping
-and running the software they rely on. I work across frontend, backend, data,
-and infrastructure, and I stick around when things break.
-
-I ship AI agents that use tools and ground their answers in real data. I build
-workflow engines, replay the weird runs, and make models earn their spot in
-production.
-
-Lately, much of my work has focused on **production AI systems**, **data-heavy
-B2B software**, and **developer tooling**. My current side project, WEE, is an
-attempt to make AI-powered engineering workflows easier to run, inspect,
-evaluate, and trust.
-
-[Portfolio](https://mattbuilds.io) ·
-[LinkedIn](https://linkedin.com/in/mateuspdasilva) ·
-[Email](mailto:mateuspdasilva369@gmail.com)
-
----
-
-## At VE3.
-
-I'm a Senior Product Engineer at VE3, where I help build a multi-tenant
-supply-chain and data platform used by enterprise customers.
-
-I joined as an intern and grew into a senior role through three promotions,
-working directly with leadership, stakeholders, and users. My work spans product
-engineering, AI systems, data infrastructure, performance, and operations.
-
-A few things I've worked on:
-
-- **Production AI analytics:** Helped build a commercial analytics assistant
-  using LangGraph, domain-specialist agents, and internal tools. It combines
-  pgvector RAG, guarded text-to-SQL over Parquet and DuckDB, and human
-  clarification. I own much of its reliability, evaluation, and data layer.
-
-- **AI reliability:** Built structured validation, targeted agent retries,
-  numerical grounding against source data, conversation replay, model tracing,
-  and extensive automated regression coverage for LLM-powered features.
-
-- **Deterministic grounding:** Moved numbers, tables, series, and fixed-rule
-  calculations out of the LLM and into code. Every figure in an answer is
-  checked against source data, and business and period constraints are validated
-  before a query runs.
-
-- **Evaluation and releases:** Built the evaluation workflow behind AI
-  releases. It runs repeatable customer scenarios with expected outcomes,
-  compares versions and models by agent role, tracks cost and latency, and
-  produces reviewable reports and versioned changelogs.
-
-- **AI data layer:** Diagnosed memory and query-performance problems in
-  serverless data workflows and designed aggregated views and access patterns
-  that made analytical queries substantially cheaper and faster.
-
-- **Performance:** Improved high-traffic customer workflows through PostgreSQL
-  optimization and query redesign.
-
-- **Data systems:** Built infrastructure for forecasting workflows over large
-  datasets, together with Go and Python services and Polars-based planning
-  pipelines.
-
-- **Product UX:** Introduced spreadsheet-style interactions into complex
-  planning screens because users needed the speed and familiarity of Excel.
-
-- **Operations:** Built monitoring and alerting with Prometheus, Grafana, and
-  CloudWatch, and helped operate production systems through their full
-  lifecycle.
-
-## Selected work.
-
-### [Workflow Execution Engine (WEE)](https://github.com/thettteus/workflow-execution-engine)
-
-**A Go runtime for engineering workflows where AI does some of the work, but
-the system keeps execution inspectable and under control.**
-
-I started WEE to explore what production-grade AI workflows need beyond a model
-call. It combines AI Workers with deterministic tools in versioned workflows
-that can be run, inspected, replayed, and evaluated.
-
-The engine currently supports:
-
-- dependency-driven DAG execution with parallel branches, conditional edges,
-  retries, cancellation, and resume;
-- local and hosted model providers through a common interface;
-- token, cost, duration, and retry budgets;
-- structured output validation and explicit context policies;
-- content-addressed artifacts and a hash-chained event log;
-- replayable executions for audit and debugging;
-- human approval checkpoints before sensitive mutations;
-- counterfactual model evaluation on the same recorded inputs;
-- a React Flow editor, live execution UI, CLI, and Go SDK.
-
-One proof compares candidate models against a reference model across **19 real
-pull requests**, recording agreement, contract validity, cost, latency, and
-independent human labels.
-
-The project is deliberately focused on the layer between:
-
-> “The model returned an answer.”
-
-and:
-
-> “We can safely use this result in an engineering process.”
-
-`Go` · `TypeScript` · `React` · `React Flow` · `JSON Schema` ·
-`HTTP/WebSocket` · `OpenAI API` · `Anthropic API` · `Docker`
-
-*Status: active local/self-hosted project under development; no tagged public
-release yet.*
-
----
-
-### [Plan Patagonia](https://planpatagonia.com)
-
-**A travel-planning product I co-founded and built from zero to one. Live in
-production.**
-
-I own the product UX, architecture, full-stack implementation, and
-infrastructure. It includes a multilingual destination and operator directory,
-admin tools, partner attribution, and lead-generation infrastructure.
-
-One of my favorite parts is the **weather-probability engine**. It uses roughly
-**35 years of ERA5 historical weather data** to show transparent,
-goal-specific probabilities for experiences such as seeing Fitz Roy clearly at
-sunrise.
-
-I built its ingestion pipeline and evaluation harness with pre-registered
-backtesting, calibration checks, and uncertainty intervals. It is designed to
-communicate historical probabilities, not pretend to produce perfect forecasts.
-
-`TypeScript` · `Next.js 16` · `React 19` · `Prisma 7` · `Neon Postgres` ·
-`Vercel` · `Cloudflare R2` · `Sentry` · `better-auth` · `next-intl` ·
-`MapLibre` · `Zod` · `ERA5`
-
-*Available in English, Spanish, and Portuguese. LLM-assisted itinerary
-planning is still in development.*
-
----
-
-### [Kafka Go SDK](https://github.com/thettteus/go-kafka-sdk)
-
-**A small, opinionated Go wrapper around `confluent-kafka-go`.**
-
-I built it to reduce repetitive producer and consumer setup in event-driven
-services.
-
-It provides:
-
-- a shared message type;
-- configurable Kafka settings;
-- context-aware consumption;
-- batching;
-- asynchronous delivery-report handling;
-- a goroutine-based consumer pool;
-- race-enabled tests;
-- CI integration tests against Kafka.
-
-`Go` · `Apache Kafka` · `confluent-kafka-go` · `librdkafka / CGO` ·
-`Docker Compose` · `GitHub Actions` · `golangci-lint`
-
-*Open source, MIT-licensed, with tagged pre-1.0 releases.*
-
-## How I tend to work.
-
-I care about the space between a technically interesting idea and a product
-that people can actually use.
-
-That usually means:
-
-- starting from the user or operational problem;
-- making the system observable before making it clever;
-- measuring real behavior instead of relying only on demos;
-- treating cost, latency, and failure modes as product concerns;
-- keeping recovery paths explicit;
-- building interfaces that make complex systems understandable;
-- leaving enough evidence behind to explain what happened later.
-
-I enjoy systems with real constraints: messy data, ambiguous requirements,
-expensive operations, multiple stakeholders, unreliable dependencies, and users
-who have already invented their own workaround in a spreadsheet.
-
-## Across the stack.
-
-My core is **Go, TypeScript, Python, React, PostgreSQL, and AWS**.
-
-I work across product engineering, distributed systems, data platforms, applied
-AI, evaluation, observability, and developer tooling.
-
-<details>
-<summary>Explore the full stack</summary>
-
-### Languages
-
-Go, TypeScript, Python, JavaScript, SQL, PHP
-
-### Frontend and product UI
-
-React, Next.js, React Server Components, Server Actions, Vite, React Flow,
-Tailwind CSS, shadcn/ui, Recharts, MapLibre, next-intl
-
-### Backend and APIs
-
-Node.js, FastAPI, Flask, REST APIs, microservices, background workers,
-serverless functions, SDKs, workflow orchestration
-
-### Databases and data engineering
-
-PostgreSQL, MySQL, Redis, Prisma, Neon Postgres, pgvector, DuckDB, Parquet,
-Polars, SQL query optimization, data modeling, data pipelines
-
-### Distributed systems and messaging
-
-Apache Kafka, confluent-kafka-go, librdkafka, AWS SQS, event-driven
-architectures, Go concurrency, DAG scheduling, HTTP/WebSocket, asynchronous
-processing
-
-### Applied AI and agents
-
-LangGraph, LangChain, OpenAI API, Anthropic API, multi-agent orchestration,
-RAG, embeddings, tool calling, guarded text-to-SQL, structured outputs,
-contextual memory, human-in-the-loop workflows, MCP
-
-### AI reliability and evaluation
-
-LangSmith, Pydantic, JSON Schema, sqlglot, tiktoken, numerical grounding,
-real-data comparisons, conversation replay, scripted evals with answer keys,
-per-role model comparison, token and cost tracking, latency tracing
-
-### Cloud and infrastructure
-
-AWS Lambda, ECS, S3, RDS, SQS, API Gateway, Docker, Docker Compose,
-Kubernetes, Terraform, Vercel, Cloudflare R2, Linux, Bash, CI/CD, GitHub Actions
-
-### Observability and operations
-
-Prometheus, PromQL, Grafana, Node Exporter, CloudWatch, Sentry, custom
-instrumentation, alerting, incident response
-
-### Testing and quality
-
-go test, Go race detector, pytest, Jest, Vitest, React Testing Library,
-Playwright, Selenium, integration testing, automated regression testing
-
-### Security and authentication
-
-Keycloak, JWT/OIDC, better-auth, access and secrets management, penetration
-test remediation, application hardening, threat modeling
-
-### Statistical and weather data
-
-ECMWF ERA5 reanalysis, climatology, backtesting, Brier scores, reliability
-curves, bootstrap intervals, Wilson intervals
-
+<p align="center">
+  <a href="#work">Work</a> &nbsp; · &nbsp;
+  <a href="#experience">Experience</a> &nbsp; · &nbsp;
+  <a href="#stack">Stack</a> &nbsp; · &nbsp;
+  <a href="#about">About</a>
+</p>
+
+<a href="https://mattbuilds.io">
+  <img src="assets/profile_pic.avif" alt="Portrait of Mateus" width="144">
+</a>
+
+<p>
+  <a href="https://mattbuilds.io"><kbd>&nbsp;mattbuilds.io ↗&nbsp;</kbd></a>
+  <a href="https://linkedin.com/in/mateuspdasilva"><kbd>&nbsp;LinkedIn ↗&nbsp;</kbd></a>
+  <a href="mailto:mateuspdasilva369@gmail.com"><kbd>&nbsp;Ask me anything ✉&nbsp;</kbd></a>
+</p>
+
+<h1>Hi, I’m Mateus. <img src="assets/verified.svg" alt="Verified" width="22" height="22"></h1>
+
+<p><b>Senior Product Engineer</b> · Full stack · Applied AI · Design engineering · Vancouver, BC</p>
+
+<p>
+  5+ years taking products from a CEO’s first brief to production.
+  I ship AI agents, data pipelines and the interfaces people use every day,
+  and I stick around when things break.
+</p>
+
+<br>
+
+<h2><a id="work"></a>Selected work.</h2>
+
+<p><sub>Expand a project to see the details. Select its preview to visit it.</sub></p>
+
+<details open>
+  <summary><b>&nbsp;Yesward</b>&nbsp;&nbsp;<sub>01 · product engineer &amp; designer · current work</sub></summary>
+  <br>
+  <a href="https://yesward.vercel.app/en">
+    <img src="assets/yesward.avif" alt="Yesward: an interactive funnel and a revenue calculator for service businesses" width="100%">
+  </a>
+  <p>The design problem: explain why a campaign can get clicks but few enquiries, without a sales pitch. An <b>interactive funnel</b> shows how many people remain at each step, from ad click to form submission. A <b>revenue calculator</b> changes one conversion rate while traffic, close rate and customer value stay fixed. Built in <b>eight languages</b>.</p>
+  <p><a href="https://yesward.vercel.app/en"><kbd>&nbsp;Visit Yesward ↗&nbsp;</kbd></a> &nbsp;<sub>Example figures on the site are illustrative.</sub></p>
 </details>
 
-## Beyond the keyboard.
+<details>
+  <summary><b>&nbsp;WEE</b>&nbsp;&nbsp;<sub>02 · creator · open source</sub></summary>
+  <br>
+  <a href="https://github.com/thettteus/workflow-execution-engine">
+    <img src="assets/wee.avif" alt="Workflow Execution Engine: a Go runtime for AI workflows you can audit" width="100%">
+  </a>
+  <p>A Go runtime for AI workflows that stay inspectable and under control. I validated a <b>21-step workflow</b>: 7 model workers and 14 deterministic steps that review code, propose and verify fixes, run tests and open a reviewable PR. One proof compares models across <b>19 real pull requests</b>.</p>
+  <p>Budgets for tokens, cost and time · replay · schema-checked outputs · hash-chained event log · human approval before sensitive changes · React Flow editor, CLI and Go SDK in a single static binary.</p>
+  <p><a href="https://github.com/thettteus/workflow-execution-engine"><kbd>&nbsp;GitHub ↗&nbsp;</kbd></a></p>
+</details>
 
-I'm from southern Brazil and currently based in Vancouver.
+<details>
+  <summary><b>&nbsp;Plan Patagonia</b>&nbsp;&nbsp;<sub>03 · co-founder · live</sub></summary>
+  <br>
+  <a href="https://planpatagonia.com">
+    <img src="assets/plan_patagonia.avif" alt="Plan Patagonia: plan your trip to Patagonia" width="100%">
+  </a>
+  <p>Travel planning built from zero to one. Its weather engine turns <b>~35 years of ERA5 data</b> into honest odds, like seeing Fitz Roy clear at sunrise, with backtesting and calibration checks. I own the UX, architecture, code and infrastructure. Itinerary planning with LLMs is still in development.</p>
+  <p><a href="https://planpatagonia.com"><kbd>&nbsp;Visit Plan Patagonia ↗&nbsp;</kbd></a></p>
+</details>
 
-Away from the keyboard, I'm usually thinking about mountains, travel, or how
-to make an overcomplicated product simpler.
+<details>
+  <summary><b>&nbsp;go-kafka-sdk</b>&nbsp;&nbsp;<sub>04 · creator · open source</sub></summary>
+  <br>
+  <a href="https://github.com/thettteus/go-kafka-sdk">
+    <img src="assets/go-kafka-sdk.png" alt="go-kafka-sdk: one shared SDK for Kafka producers and consumers in Go" width="100%">
+  </a>
+  <p>A small Go wrapper around <code>confluent-kafka-go</code>, so services stop rewriting producer and consumer setup. Batching, a consumer pool, race-tested, CI against real Kafka. MIT, tagged pre-1.0 releases.</p>
+  <p><a href="https://github.com/thettteus/go-kafka-sdk"><kbd>&nbsp;GitHub ↗&nbsp;</kbd></a></p>
+</details>
+
+<br>
+
+<h2><a id="experience"></a>Impact at VE3.</h2>
+
+<p>I joined VE3 as an intern and grew into a Senior Product Engineer role. I work directly with planners, customer teams and the CEO to improve the platform planners use to manage supply chains.</p>
+
+<h3>Less waiting for planners.</h3>
+<p>I optimized PostgreSQL queries on the platform’s busiest screen. It loads faster for planners and costs less to run.</p>
+
+<h3>Clearer pricing decisions.</h3>
+<p>I built spreadsheet-style planning screens where teams can set rules for which price takes priority when several apply.</p>
+
+<h3>AI answers checked against customer data.</h3>
+<p>I built checks that compare the analytics assistant’s calculations with source data. Before each release, we replay customer questions to catch errors and track response time and cost.</p>
+
+<h3>Forecasts for planning teams.</h3>
+<p>I built the service that runs forecasting models and mapped SAP data into the tools teams use for sales and operations planning.</p>
+
+<h3>Reliable access to the platform.</h3>
+<p>I set up alerts for critical processes and handled releases and incident response. That work helped keep the platform running for years without unplanned downtime.</p>
+
+<p><sub>Before VE3, I built web apps, APIs and databases that replaced manual work for small businesses.</sub></p>
+
+<br>
+
+<h2><a id="stack"></a>What I build with.</h2>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stack_dark.png">
+  <img src="assets/stack_light.png" alt="Stack diagram: interface, API, AI and data layers, with tests, observability and infrastructure underneath. Filled boxes are daily drivers." width="100%">
+</picture>
+
+<details>
+  <summary><b>Full stack list</b></summary>
+  <br>
+  <table>
+    <tr><td valign="top"><sub>Languages</sub></td><td>Go, TypeScript, Python, JavaScript, SQL, PHP</td></tr>
+    <tr><td valign="top"><sub>Frontend</sub></td><td>React, Next.js, Server Components, Vite, React Flow, Tailwind CSS, shadcn/ui, Recharts, MapLibre, next-intl</td></tr>
+    <tr><td valign="top"><sub>Backend</sub></td><td>Node.js, FastAPI, Flask, REST, microservices, workers, serverless, SDKs, workflow orchestration</td></tr>
+    <tr><td valign="top"><sub>Data</sub></td><td>PostgreSQL, MySQL, Redis, Prisma, Neon, pgvector, DuckDB, Parquet, Polars, Kafka, SQS</td></tr>
+    <tr><td valign="top"><sub>AI</sub></td><td>LangGraph, LangChain, LangSmith, OpenAI and Anthropic APIs, RAG, embeddings, tool calling, text-to-SQL, structured outputs, MCP, code agents, MLX</td></tr>
+    <tr><td valign="top"><sub>Evaluation</sub></td><td>Pydantic, JSON Schema, sqlglot, tiktoken, numerical grounding, replay, scripted evals, per-role model comparison</td></tr>
+    <tr><td valign="top"><sub>Cloud</sub></td><td>AWS (Lambda, ECS, S3, RDS, SQS, API Gateway), Docker, Kubernetes, Terraform, Vercel, Cloudflare, Linux, CI/CD</td></tr>
+    <tr><td valign="top"><sub>Observability</sub></td><td>Prometheus, PromQL, Grafana, Node Exporter, CloudWatch, Sentry</td></tr>
+    <tr><td valign="top"><sub>Testing</sub></td><td>go test, pytest, Jest, Vitest, React Testing Library, Playwright, Selenium</td></tr>
+    <tr><td valign="top"><sub>Security</sub></td><td>Keycloak, JWT/OIDC, better-auth, secrets management, pentest remediation, threat modeling</td></tr>
+    <tr><td valign="top"><sub>Design</sub></td><td>Interaction design, visual hierarchy, multilingual interfaces, UX writing, funnel visualization</td></tr>
+    <tr><td valign="top"><sub>Statistics</sub></td><td>ERA5 reanalysis, backtesting, Brier scores, reliability curves, bootstrap and Wilson intervals</td></tr>
+  </table>
+</details>
+
+<br>
+
+<h2><a id="about"></a>How I work.</h2>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <ul>
+        <li>Start from the user or operational problem</li>
+        <li>Make it observable before making it clever</li>
+        <li>Measure real behavior, not demos</li>
+        <li>Treat cost, latency and failure as product concerns</li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <ul>
+        <li>Keep recovery paths explicit</li>
+        <li>Build interfaces that make complex systems clear</li>
+        <li>Leave enough evidence to explain what happened</li>
+        <li>Respect the spreadsheet users already built</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+<p>From southern Brazil, based in Vancouver. Portuguese, English and some Spanish. Usually thinking about mountains, travel, or how to make an overcomplicated product simpler.</p>
+
+<hr>
+
+<p>
+  <a href="https://calendly.com/mateuspdasilva369/1-1-meeting"><kbd>&nbsp;Book a call ↗&nbsp;</kbd></a>
+  &nbsp;<sub>Designed like mattbuilds.io · Set in Helvetica Neue</sub>
+</p>
