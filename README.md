@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="assets/profile_pic.avif" width="112" height="112" alt="Portrait of Mateus">
-</p>
-
 <h1 align="center">
   Matt P. S. <img src="assets/verified.svg" width="22" height="22" alt="Verified">
 </h1>
