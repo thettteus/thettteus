@@ -1,10 +1,10 @@
-<h1 align="center">
+ <h1 align="center">
   Matt P. S. <img src="assets/verified.svg" width="22" height="22" alt="Verified">
 </h1>
 
 <p align="center">
   <strong>Senior Product Engineer · Vancouver, BC</strong><br>
-  I build AI agents, data pipelines, and the interfaces people use to work with them.
+  I build products around complex data and AI systems, from the architecture behind them to the interfaces people use to make decisions.
 </p>
 
 <p align="center">
@@ -62,13 +62,15 @@
 
 ## Impact at VE3
 
-I joined as an intern and grew into a Senior Product Engineer role. I work directly with planners, customer teams, and the CEO on a supply chain platform, from the first customer conversation through production support.
+I joined VE3 as an intern and grew into a Senior Product Engineer. I work directly with planners, customer teams, and the CEO, taking business problems from discovery to production.
 
-- **Less waiting for planners.** I optimized PostgreSQL queries so the busiest screen loads faster and costs less to run.
-- **Clearer pricing decisions.** I built spreadsheet-style planning screens where teams can set which price takes priority when several apply.
-- **AI answers checked against source data.** I built checks for the analytics assistant’s calculations. Before each release, we replay customer questions to catch errors and track response time and cost.
-- **Forecasts for planning teams.** I built the service that runs forecasting models and mapped SAP data into the tools teams use for sales and operations planning.
-- **Reliable access to the platform.** I set up alerts for critical processes and handled releases and incident response, helping keep the platform available through years of production use.
+Today, I'm responsible for our AI initiative and Vorax, a product that turns strategic business intelligence into everyday actions for sales teams.
+
+- **Data engineering & forecasting.** Built forecasting services and data pipelines that process, transform, enrich, and segment millions of records, turning raw enterprise data into inputs for sales and operations planning.
+- **Performance & scalability.** Optimized the core planning module, reducing the cost of a key PostgreSQL query by a factor of 50 and improving application performance.
+- **Applied AI.** Introduced RAG into our supply chain platform and continue to develop its production capabilities, focusing on grounding, evaluation, accuracy, latency, and cost. Built automated checks and evaluations using real customer questions.
+- **Decision-making tools.** Built spreadsheet-style planning interfaces that translate complex business rules into workflows people can actually use.
+- **Production ownership.** Own technical decisions, infrastructure, observability, releases, and incident response across the products I work on.
 
 ## Stack
 
